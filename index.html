@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!-- © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xgo AI Business Scaler v1.0 — Repeatable AI Services System</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17203a;--mut:#5c6b8a;--acc:#5b5bd6;--acc2:#00a389;--warn:#e67e22;--line:#dfe5f2;--soft:#eef1fb}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#3b3bbf,#5b5bd6 55%,#7a5cff);color:#fff;padding:16px 16px 12px}
+header h1{margin:0;font-size:20px;line-height:1.2}
+header p{margin:6px 0 0;font-size:13px;opacity:.92}
+.disclaimer{font-size:12px;background:#fff8e6;color:#6b4e00;border:1px solid #ffe08a;border-radius:10px;padding:8px 10px;margin:10px 12px 0}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:12px;max-width:960px;margin:0 auto}
+section.panel{display:none}
+section.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:0 0 6px;font-size:15px}
+p,li{font-size:14px;line-height:1.5}
+.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--soft);border-radius:12px;padding:12px}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:12px;color:var(--mut)}
+.bar{height:10px;background:#e8ecf6;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc2);width:0%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink)}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer}
+button.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+button.btn.small{padding:6px 10px;font-size:13px}
+button.btn.danger{background:#c0392b}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+ul.clean li:last-child{border-bottom:0}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 9px;font-size:12px;margin:2px 4px 2px 0}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;background:#e7f7f1;color:#067a5e}
+.pill.lead{background:#eef1fb;color:#3b3bbf}.pill.quoted{background:#fff3e0;color:#8a5200}
+.pill.progress{background:#e8f0ff;color:#175cd3}.pill.delivered{background:#e7f7f1;color:#067a5e}
+.pill.paid{background:#e0f5e9;color:#067a5e}
+.check{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.check input{width:auto;margin-top:3px}
+.check.done span{text-decoration:line-through;color:var(--mut)}
+footer{padding:16px;text-align:center;color:var(--mut);font-size:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#17203a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<header>
+<h1>Xgo AI Business Scaler</h1>
+<p>Package your AI skills into repeatable services — same steps, every client, every time.</p>
+</header>
+<div class="disclaimer"><strong>Planning tool only.</strong> Demo data is included so you can try it — edit or delete it. No income promises: any prices or earnings mentioned in videos are the presenter's claims, not guarantees. Set your own prices.</div>
+
+<nav class="tabs" role="tablist" aria-label="Scaler sections">
+<button role="tab" data-tab="dash" aria-selected="true">Dashboard</button>
+<button role="tab" data-tab="services" aria-selected="false">Services</button>
+<button role="tab" data-tab="clients" aria-selected="false">Clients</button>
+<button role="tab" data-tab="projects" aria-selected="false">Projects</button>
+<button role="tab" data-tab="workflows" aria-selected="false">Workflows</button>
+<button role="tab" data-tab="templates" aria-selected="false">Templates</button>
+<button role="tab" data-tab="income" aria-selected="false">Income</button>
+<button role="tab" data-tab="goals" aria-selected="false">Goals</button>
+</nav>
+
+<main>
+<!-- DASHBOARD -->
+<section class="panel active" id="panel-dash">
+<div class="grid">
+<div class="stat"><b id="statServices">6</b><span>Services offered</span></div>
+<div class="stat"><b id="statClients">0</b><span>Clients</span></div>
+<div class="stat"><b id="statActive">0</b><span>Active projects</span></div>
+<div class="stat"><b id="statIncome">$0</b><span>Income this month</span></div>
+</div>
+<div class="card"><h2>Monthly goal progress</h2>
+<p class="mut" id="goalSummary">Set a goal in the Goals tab.</p>
+<div class="bar"><i id="goalBar"></i></div>
+<p class="mut" id="goalPct"></p></div>
+<div class="card"><h2>Pipeline</h2><p id="pipeline" class="mut"></p></div>
+<div class="card"><h2>How this system works</h2>
+<ol>
+<li><strong>Pick a service</strong> — the 6 services below are the ones Joel chose from the video.</li>
+<li><strong>Add a client</strong> and start a project from a service.</li>
+<li><strong>Follow the workflow checklist</strong> for that service — same steps every time.</li>
+<li><strong>Use a template</strong> for quotes, intake, delivery and invoices.</li>
+<li><strong>Record income</strong> when paid, and check it against your monthly goal.</li>
+</ol></div>
+</section>
+
+<!-- SERVICES -->
+<section class="panel" id="panel-services">
+<div class="card"><h2>Your 6 services</h2><p class="mut">Each service has a delivery workflow in the Workflows tab. Price guides are blank by default — set your own price per project. Nothing here is a promise of work or income.</p></div>
+<div id="serviceList"></div>
+</section>
+
+<!-- CLIENTS -->
+<section class="panel" id="panel-clients">
+<div class="card"><h2>Add a client</h2>
+<label for="cName">Client / business name</label><input id="cName" placeholder="e.g. Coolum Builders">
+<label for="cType">Business type</label><input id="cType" placeholder="e.g. Construction, Real estate, Restaurant">
+<label for="cService">Interested service</label><select id="cService"></select>
+<label for="cContact">Contact (optional)</label><input id="cContact" placeholder="e.g. phone or email">
+<button class="btn" id="addClient">Add client</button>
+<p class="mut" id="clientMsg"></p></div>
+<div class="card"><h2>Clients</h2><ul class="clean" id="clientList"></ul></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="panel" id="panel-projects">
+<div class="card"><h2>Start a project</h2>
+<label for="pTitle">Project title</label><input id="pTitle" placeholder="e.g. 3D model + website for 12 Beach Rd">
+<label for="pClient">Client</label><select id="pClient"></select>
+<label for="pService">Service</label><select id="pService"></select>
+<label for="pPrice">Agreed price (AUD, optional)</label><input id="pPrice" type="number" min="0" step="1" placeholder="e.g. 1500">
+<button class="btn" id="addProject">Start project</button>
+<p class="mut" id="projectMsg"></p></div>
+<div class="card"><h2>Projects</h2>
+<div class="row"><label for="pFilter" style="margin:0">Filter:</label><select id="pFilter" style="width:auto"><option value="">All statuses</option><option>Lead</option><option>Quoted</option><option>In progress</option><option>Delivered</option><option>Paid</option></select></div>
+<ul class="clean" id="projectList"></ul></div>
+</section>
+
+<!-- WORKFLOWS -->
+<section class="panel" id="panel-workflows">
+<div class="card"><h2>Delivery workflows</h2><p class="mut">Same steps, every client. Tick steps as you finish them — progress is saved on this device.</p>
+<label for="wService">Service</label><select id="wService"></select>
+<div class="bar" style="margin:8px 0"><i id="wBar"></i></div>
+<p class="mut" id="wProgress"></p>
+<div id="wSteps"></div>
+<div class="row"><button class="btn ghost" id="wReset">Reset this workflow</button></div></div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="panel" id="panel-templates">
+<div class="card"><h2>Repeatable templates</h2><p class="mut">Tap a template to preview it, edit the words in the box, then copy it for your client.</p>
+<div id="templateList" class="row"></div>
+<label for="tplPreview">Template text — edit before you send</label>
+<textarea id="tplPreview" rows="10" placeholder="Choose a template above."></textarea>
+<div class="row"><button class="btn" id="tplCopy">Copy template</button><span class="mut" id="tplMsg"></span></div></div>
+</section>
+
+<!-- INCOME -->
+<section class="panel" id="panel-income">
+<div class="card"><h2>Record income</h2><p class="mut">Manual entry only. Demo entries are included — delete them and add your real payments.</p>
+<label for="iDate">Date</label><input id="iDate" type="date">
+<label for="iDesc">Description</label><input id="iDesc" placeholder="e.g. Deposit — Coolum Builders 3D model">
+<label for="iAmount">Amount (AUD)</label><input id="iAmount" type="number" min="0" step="0.01" placeholder="e.g. 750">
+<button class="btn" id="addIncome">Add income</button>
+<p class="mut" id="incomeMsg"></p></div>
+<div class="card"><h2>Income</h2><p><strong>Total (all time):</strong> <span id="incomeTotal">$0</span> &nbsp; <strong>This month:</strong> <span id="incomeMonth">$0</span></p>
+<table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div>
+</section>
+
+<!-- GOALS -->
+<section class="panel" id="panel-goals">
+<div class="card"><h2>Monthly goals</h2><p class="mut">Goals are planning targets, not promises. Progress is calculated from your income entries and delivered projects this month.</p>
+<label for="gIncome">Monthly income target (AUD)</label><input id="gIncome" type="number" min="0" step="1">
+<label for="gProjects">Projects to deliver this month</label><input id="gProjects" type="number" min="0" step="1">
+<button class="btn" id="saveGoals">Save goals</button>
+<p class="mut" id="goalMsg"></p></div>
+<div class="card"><h2>This month so far</h2><p id="goalDetail" class="mut"></p>
+<div class="bar"><i id="goalBar2"></i></div></div>
+</section>
+</main>
+<footer>Xgo AI Business Scaler v1.0 — original Xgo app. Data is stored only on this device (localStorage). Demo data only until you replace it.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var SERVICES=[
+{id:"3d",name:"3D Space Modelling",desc:"Model a room or space in 3D, send a quote, and turn it into a professional website if the client accepts.",clients:"Interior designers, contractors, architects, real estate agencies.",steps:["Intake: get photos, measurements and the client's goal","Build the 3D model of the space","Send the model + written quote","Client accepts (or revise once)","Turn the model into the website","Deliver, get feedback, record payment"]},
+{id:"design",name:"Automated Design Systems",desc:"Turn one website design into many versions with the same structure — new colours, fonts, text, images and sections.",clients:"Agencies, freelancers and designers who want to scale.",steps:["Agree the base design and brand rules","Build the master design system","Generate the version set (colours, fonts, sections)","Review each version for broken layouts","Package versions with a usage note","Deliver and record payment"]},
+{id:"inspect",name:"AI Building Inspection",desc:"Client uploads photos of walls or slabs; the app flags faults (cracks, leaks, corrosion) and produces a detailed PDF report for engineers.",clients:"Construction companies and engineers.",steps:["Intake: site, photos and what to check","Review photos and flag faults","Draft the report (fault, location, severity)","Engineer review before sending","Send the PDF report","Follow up and record payment"]},
+{id:"content",name:"Content Repurposing",desc:"Turn a client's long video or podcast into clips, captions, thumbnails and scheduled short-form posts.",clients:"Coaches, podcasters and YouTubers.",steps:["Get the long-form video or podcast","Pick the best moments (20–30 clips)","Cut clips and write captions","Make thumbnails","Schedule posts to the client's channels","Report results and record payment"]},
+{id:"data",name:"Data Visualisation",desc:"Turn messy spreadsheets into interactive dashboards and visual reports — trends, top products, worst performers, forecasts.",clients:"Small businesses, accountants and agencies.",steps:["Get the spreadsheet and the question to answer","Clean the data (note any gaps)","Build the dashboard","Check the numbers against the source file","Present the dashboard and key findings","Deliver and record payment"]},
+{id:"games",name:"Indie Game Development",desc:"Build and sell indie games, or build custom games for a business for training or marketing.",clients:"Game players (via sales) and businesses wanting a custom game.",steps:["Agree the game idea, scope and platform","Build a playable first version","Playtest and fix the biggest issues","Polish, add sound and a store page","Publish / deliver to the client","Track sales or client feedback"]}
+];
+var TEMPLATES=[
+{name:"Quote",text:"Hi [Name],\n\nThanks for getting in touch about [service].\n\nHere is your quote:\n- Service: [service]\n- What is included: [deliverables]\n- Price: $[amount] AUD\n- Timing: [timing]\n\nThis quote is valid for 14 days. Reply to accept and I will send the intake form.\n\nThanks,\nJoel — Xgo"},
+{name:"Intake",text:"Hi [Name],\n\nTo get started on [service], please send:\n1. [photos / files / spreadsheet — delete as needed]\n2. Your goal for this project\n3. Your deadline\n4. Any brand colours, logos or examples you like\n\nOnce I have these I will confirm the plan and start work.\n\nThanks,\nJoel — Xgo"},
+{name:"Delivery",text:"Hi [Name],\n\nYour [service] is ready: [link / attachment].\n\nWhat is included:\n- [deliverable 1]\n- [deliverable 2]\n\nPlease check it and let me know any changes within 7 days. After that, the invoice below is due.\n\nThanks,\nJoel — Xgo"},
+{name:"Invoice",text:"Invoice — Xgo\n\nClient: [Name]\nProject: [project]\nAmount: $[amount] AUD\nDue: [date]\n\nPayment: [bank / payment details]\nThank you for your business."},
+{name:"Follow-up",text:"Hi [Name],\n\nJust checking in on [project]. Is everything working well, and is there anything you would like changed or added?\n\nIf you know anyone who needs [service], I would appreciate the introduction.\n\nThanks,\nJoel — Xgo"}
+];
+function $(id){return document.getElementById(id);}
+function store(){try{return window.localStorage;}catch(e){return null;}}
+var LS=store();
+function load(k,fb){try{var v=LS&&LS.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}}
+function save(k,v){try{LS&&LS.setItem(k,JSON.stringify(v));}catch(e){}}
+function money(n){return "$"+(Number(n)||0).toLocaleString("en-AU",{minimumFractionDigits:0,maximumFractionDigits:2});}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function thisMonth(){return todayStr().slice(0,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none";},2200);}
+var demoClients=[{name:"Coolum Builders",type:"Construction",service:"inspect",contact:""},{name:"Sunshine Realty",type:"Real estate",service:"3d",contact:""}];
+var demoProjects=[{title:"3D model + website for 12 Beach Rd",client:"Sunshine Realty",service:"3d",price:1500,status:"In progress"},{title:"Slab inspection report — Site 4",client:"Coolum Builders",service:"inspect",price:400,status:"Quoted"}];
+var demoIncome=[{date:thisMonth()+"-03",desc:"Deposit — Sunshine Realty 3D model",amount:750},{date:thisMonth()+"-10",desc:"Dashboard — local cafe (demo)",amount:300}];
+var clients=load("xgo-scaler-clients",null);if(!clients){clients=demoClients;save("xgo-scaler-clients",clients);}
+var projects=load("xgo-scaler-projects",null);if(!projects){projects=demoProjects;save("xgo-scaler-projects",projects);}
+var income=load("xgo-scaler-income",null);if(!income){income=demoIncome;save("xgo-scaler-income",income);}
+var goals=load("xgo-scaler-goals",{income:2000,projects:4});
+var checks=load("xgo-scaler-checks",{});
+function svcName(id){var s=SERVICES.find(function(x){return x.id===id;});return s?s.name:id;}
+function svc(id){return SERVICES.find(function(x){return x.id===id;});}
+
+/* Tabs */
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.setAttribute("aria-selected","false");});
+  b.setAttribute("aria-selected","true");
+  document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("active");});
+  $("panel-"+b.getAttribute("data-tab")).classList.add("active");
+ });
+});
+
+/* Services */
+function renderServices(){
+ $("serviceList").innerHTML=SERVICES.map(function(s){
+  return '<div class="card"><h3>'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p><p class="mut">Good for: '+esc(s.clients)+'</p><p><span class="chip">'+s.steps.length+' workflow steps</span><span class="chip">Repeatable</span></p></div>';
+ }).join("");
+}
+function fillServiceSelects(){
+ var opts=SERVICES.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join("");
+ $("cService").innerHTML=opts;$("pService").innerHTML=opts;$("wService").innerHTML=opts;
+}
+
+/* Clients */
+function renderClients(){
+ $("clientList").innerHTML=clients.length?clients.map(function(c,i){
+  return '<li><strong>'+esc(c.name)+'</strong> — '+esc(c.type||"")+'<br><span class="mut">'+esc(svcName(c.service))+(c.contact?" · "+esc(c.contact):"")+'</span> <button class="btn small danger" data-del-client="'+i+'">Remove</button></li>';
+ }).join(""):'<li class="mut">No clients yet — add your first client above.</li>';
+ document.querySelectorAll("[data-del-client]").forEach(function(b){b.addEventListener("click",function(){clients.splice(Number(b.getAttribute("data-del-client")),1);save("xgo-scaler-clients",clients);renderAll();});});
+ $("pClient").innerHTML=clients.length?clients.map(function(c){return '<option>'+esc(c.name)+'</option>';}).join(""):'<option value="">(add a client first)</option>';
+}
+$("addClient").addEventListener("click",function(){
+ var name=$("cName").value.trim();if(!name){$("clientMsg").textContent="Enter a client name first.";return;}
+ clients.push({name:name,type:$("cType").value.trim(),service:$("cService").value,contact:$("cContact").value.trim()});
+ save("xgo-scaler-clients",clients);$("cName").value="";$("cType").value="";$("cContact").value="";$("clientMsg").textContent="Client added.";renderAll();toast("Client added");
+});
+
+/* Projects */
+function renderProjects(){
+ var f=$("pFilter").value;
+ var list=projects.map(function(p,i){return {p:p,i:i};}).filter(function(x){return !f||x.p.status===f;});
+ $("projectList").innerHTML=list.length?list.map(function(x){
+  var p=x.p;
+  return '<li><strong>'+esc(p.title)+'</strong><br><span class="mut">'+esc(p.client)+' · '+esc(svcName(p.service))+(p.price?" · "+money(p.price):"")+'</span><br><span class="pill '+p.status.toLowerCase().replace(" ","")+'">'+esc(p.status)+'</span> <button class="btn small" data-advance="'+x.i+'">Move forward</button> <button class="btn small danger" data-del-project="'+x.i+'">Remove</button></li>';
+ }).join(""):'<li class="mut">No projects match this filter.</li>';
+ document.querySelectorAll("[data-advance]").forEach(function(b){b.addEventListener("click",function(){
+  var order=["Lead","Quoted","In progress","Delivered","Paid"];var p=projects[Number(b.getAttribute("data-advance"))];
+  var n=order.indexOf(p.status);if(n<order.length-1){p.status=order[n+1];save("xgo-scaler-projects",projects);renderAll();}
+ });});
+ document.querySelectorAll("[data-del-project]").forEach(function(b){b.addEventListener("click",function(){projects.splice(Number(b.getAttribute("data-del-project")),1);save("xgo-scaler-projects",projects);renderAll();});});
+}
+$("addProject").addEventListener("click",function(){
+ var t=$("pTitle").value.trim();if(!t){$("projectMsg").textContent="Enter a project title first.";return;}
+ if(!clients.length){$("projectMsg").textContent="Add a client first.";return;}
+ projects.push({title:t,client:$("pClient").value,service:$("pService").value,price:Number($("pPrice").value)||0,status:"Lead"});
+ save("xgo-scaler-projects",projects);$("pTitle").value="";$("pPrice").value="";$("projectMsg").textContent="Project started as a Lead.";renderAll();toast("Project started");
+});
+$("pFilter").addEventListener("change",renderProjects);
+
+/* Workflows */
+function renderWorkflow(){
+ var s=svc($("wService").value);if(!s)return;
+ var done=checks[s.id]||[];
+ $("wSteps").innerHTML=s.steps.map(function(st,i){
+  var on=done.indexOf(i)>=0;
+  return '<label class="check'+(on?" done":"")+'"><input type="checkbox" data-step="'+i+'"'+(on?" checked":"")+'> <span>'+esc(st)+'</span></label>';
+ }).join("");
+ var pct=s.steps.length?Math.round(done.length/s.steps.length*100):0;
+ $("wBar").style.width=pct+"%";$("wProgress").textContent=done.length+" of "+s.steps.length+" steps done ("+pct+"%).";
+ document.querySelectorAll("#wSteps input").forEach(function(cb){cb.addEventListener("change",function(){
+  var i=Number(cb.getAttribute("data-step"));var arr=checks[s.id]||[];
+  if(cb.checked&&arr.indexOf(i)<0)arr.push(i);
+  if(!cb.checked)arr=arr.filter(function(x){return x!==i;});
+  checks[s.id]=arr;save("xgo-scaler-checks",checks);renderWorkflow();
+ });});
+}
+$("wService").addEventListener("change",renderWorkflow);
+$("wReset").addEventListener("click",function(){checks[$("wService").value]=[];save("xgo-scaler-checks",checks);renderWorkflow();toast("Workflow reset");});
+
+/* Templates */
+function renderTemplates(){
+ $("templateList").innerHTML=TEMPLATES.map(function(t,i){return '<button class="btn ghost" data-tpl="'+i+'">'+esc(t.name)+'</button>';}).join("");
+ document.querySelectorAll("[data-tpl]").forEach(function(b){b.addEventListener("click",function(){$("tplPreview").value=TEMPLATES[Number(b.getAttribute("data-tpl"))].text;$("tplMsg").textContent="";});});
+}
+$("tplCopy").addEventListener("click",function(){
+ var v=$("tplPreview").value;if(!v){$("tplMsg").textContent="Choose a template first.";return;}
+ function done(){$("tplMsg").textContent="Copied.";toast("Template copied");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){$("tplMsg").textContent="Copy did not work here — select the text and copy it manually.";});}
+ else{$("tplMsg").textContent="Copy is not available here — select the text and copy it manually.";}
+});
+
+/* Income */
+function renderIncome(){
+ var total=income.reduce(function(a,e){return a+(Number(e.amount)||0);},0);
+ var month=income.filter(function(e){return (e.date||"").slice(0,7)===thisMonth();}).reduce(function(a,e){return a+(Number(e.amount)||0);},0);
+ $("incomeTotal").textContent=money(total);$("incomeMonth").textContent=money(month);
+ $("incomeRows").innerHTML=income.length?income.map(function(e,i){
+  return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.desc)+'</td><td>'+money(e.amount)+'</td><td><button class="btn small danger" data-del-income="'+i+'">Remove</button></td></tr>';
+ }).join(""):'<tr><td colspan="4" class="mut">No income entries yet.</td></tr>';
+ document.querySelectorAll("[data-del-income]").forEach(function(b){b.addEventListener("click",function(){income.splice(Number(b.getAttribute("data-del-income")),1);save("xgo-scaler-income",income);renderAll();});});
+ return {total:total,month:month};
+}
+$("addIncome").addEventListener("click",function(){
+ var amt=Number($("iAmount").value);var desc=$("iDesc").value.trim();
+ if(!desc||!(amt>0)){$("incomeMsg").textContent="Enter a description and an amount over $0.";return;}
+ income.push({date:$("iDate").value||todayStr(),desc:desc,amount:amt});
+ save("xgo-scaler-income",income);$("iDesc").value="";$("iAmount").value="";$("incomeMsg").textContent="Income recorded.";renderAll();toast("Income recorded");
+});
+
+/* Goals + dashboard */
+function renderGoals(){
+ $("gIncome").value=goals.income;$("gProjects").value=goals.projects;
+ var m=renderIncome();
+ var delivered=projects.filter(function(p){return p.status==="Delivered"||p.status==="Paid";}).length;
+ var pct=goals.income>0?Math.min(100,Math.round(m.month/goals.income*100)):0;
+ $("goalBar").style.width=pct+"%";$("goalBar2").style.width=pct+"%";
+ $("goalSummary").textContent="This month: "+money(m.month)+" of "+money(goals.income)+" income goal.";
+ $("goalPct").textContent=pct+"% of income goal.";
+ $("goalDetail").textContent="Income this month: "+money(m.month)+" of "+money(goals.income)+". Projects delivered or paid: "+delivered+" of "+goals.projects+" goal.";
+}
+$("saveGoals").addEventListener("click",function(){
+ goals={income:Number($("gIncome").value)||0,projects:Number($("gProjects").value)||0};
+ save("xgo-scaler-goals",goals);$("goalMsg").textContent="Goals saved.";renderAll();toast("Goals saved");
+});
+function renderDash(){
+ $("statServices").textContent=SERVICES.length;
+ $("statClients").textContent=clients.length;
+ $("statActive").textContent=projects.filter(function(p){return p.status==="In progress"||p.status==="Quoted";}).length;
+ var m=income.filter(function(e){return (e.date||"").slice(0,7)===thisMonth();}).reduce(function(a,e){return a+(Number(e.amount)||0);},0);
+ $("statIncome").textContent=money(m);
+ var counts={};projects.forEach(function(p){counts[p.status]=(counts[p.status]||0)+1;});
+ $("pipeline").textContent=Object.keys(counts).length?Object.keys(counts).map(function(k){return k+": "+counts[k];}).join(" · "):"No projects yet.";
+}
+function renderAll(){renderServices();renderClients();renderProjects();renderWorkflow();renderIncome();renderGoals();renderDash();}
+$("iDate").value=todayStr();
+fillServiceSelects();renderTemplates();renderAll();
+</script>
+<footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+</body>
+</html>
